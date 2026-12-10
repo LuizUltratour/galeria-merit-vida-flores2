@@ -5,6 +5,8 @@
   var VIDEO_GALLERY_URL  = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/MERIT/galeria-vida-flores2/video-gallery.html';
   var DIFERENCIAIS_URL   = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/MERIT/galeria-vida-flores2/diferenciais.html';
 
+  var LOCALIZACAO_URL    = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/MERIT/galeria-vida-flores2/localizacao.html';
+
   var overlay    = null;
   var msgHandler = null;
 
@@ -67,6 +69,35 @@
   // GaleriaPlantas(0) → fecha
   w.GaleriaPlantas = function (show) {
     if (show === 1) _open('plantas'); else _close();
+  };
+
+  // GaleriaLocalizacao(1) → abre o popup do Google Maps
+  // GaleriaLocalizacao(0) → fecha
+  w.GaleriaLocalizacao = function (show) {
+    if (show !== 1) { _close(); return; }
+    if (overlay) _close();
+    _injectStyles();
+
+    overlay = d.createElement('div');
+    overlay.id = '_gc_overlay';
+    overlay.style.cssText =
+      'position:fixed;inset:0;z-index:2147483646;' +
+      'animation:_gcIn 0.3s ease both;';
+
+    // fundo transparente: o tour continua visível atrás do popup
+    var iframe = d.createElement('iframe');
+    iframe.src = LOCALIZACAO_URL + '?v=' + Date.now();
+    iframe.style.cssText = 'width:100%;height:100%;border:none;display:block;background:transparent;';
+    iframe.setAttribute('allowtransparency', 'true');
+    iframe.setAttribute('allow', 'fullscreen');
+
+    overlay.appendChild(iframe);
+    d.body.appendChild(overlay);
+
+    msgHandler = function (e) {
+      if (e.data && e.data.action === 'closeGallery') _close();
+    };
+    w.addEventListener('message', msgHandler);
   };
 
   // AbrirGaleriaVideos(1) → abre galeria de vídeos

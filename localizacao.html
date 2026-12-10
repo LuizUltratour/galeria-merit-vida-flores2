@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Localização — Vida Flores II</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Outfit:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; background: transparent; }
+    body {
+      display: flex; align-items: center; justify-content: center;
+      padding: clamp(10px, 4vmin, 48px);
+      background: rgba(11,23,16,.72);
+      color: #f2f9fd;
+      font-family: 'Outfit', system-ui, sans-serif;
+    }
+
+    /* popup */
+    #popup {
+      display: flex; flex-direction: column;
+      width: min(1100px, 100%); height: min(720px, 100%);
+      padding: 14px;
+      gap: 12px;
+      border-radius: 26px;
+      background: #132a1c url(assets/bg.png) center / cover no-repeat;
+      box-shadow: 0 0 0 1px rgba(242,249,253,.18), 0 40px 90px -30px rgba(0,0,0,.9), 0 0 60px -20px rgba(255,194,154,.45);
+      animation: popIn .5s cubic-bezier(.22,.8,.24,1) backwards;
+    }
+    @keyframes popIn { from { opacity: 0; transform: translateY(24px) scale(.96); } }
+
+    header { display: flex; align-items: center; gap: 18px; padding: 0 4px; }
+    #logo { height: clamp(48px, 9vh, 72px); width: auto; }
+    #titles { flex: 1; min-width: 0; text-align: right; }
+    #tag { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .26em; text-transform: uppercase; color: #ffc29a; }
+    h1 { font-size: clamp(18px, 2.4vw, 28px); font-weight: 300; }
+
+    #btn-close {
+      width: 54px; height: 54px; flex-shrink: 0;
+      border: 0; border-radius: 17px; cursor: pointer;
+      background: url(assets/close-normal.png) center / contain no-repeat;
+    }
+    @media (hover: hover) { #btn-close:hover { background-image: url(assets/close-hover.png); } }
+    #btn-close:active { background-image: url(assets/close-pressed.png); }
+    #btn-close:focus { outline: none; }
+    #btn-close:focus-visible { outline: 2px solid #ffc29a; outline-offset: 3px; }
+
+    iframe { flex: 1; min-height: 0; width: 100%; border: 0; border-radius: 16px; background: #0b1710; }
+
+    @media (max-width: 600px) {
+      #popup { height: 100%; padding: 10px; border-radius: 20px; }
+      #btn-close { width: 46px; height: 46px; }
+    }
+    @media (max-height: 500px) { #logo { height: 40px; } #tag { display: none; } }
+    @media (prefers-reduced-motion: reduce) { #popup { animation: none; } }
+  </style>
+</head>
+<body>
+
+<div id="popup" role="dialog" aria-modal="true" aria-labelledby="title">
+  <header>
+    <img id="logo" src="assets/logo.png" alt="Vida Flores II — Condomínio Residencial">
+    <div id="titles">
+      <div id="tag">Como chegar</div>
+      <h1 id="title">Localização</h1>
+    </div>
+    <button id="btn-close" title="Fechar" aria-label="Fechar"></button>
+  </header>
+  <iframe title="Mapa de localização no Google Maps" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d680.9158060391201!2d-49.49412809319556!3d-16.635673088561212!2m3!1f344.11461318051454!2f2.2691329782830834!3f0!3m2!1i1024!2i768!4f35!3m3!1m2!1s0x935ef193c50f6ddb%3A0xbf94602e1f0e90b3!2sCondom%C3%ADnio%20Residencial%20Vida%20Flores!5e1!3m2!1spt-BR!2sbr!4v1796923488414!5m2!1spt-BR!2sbr"></iframe>
+</div>
+
+<script>
+function close_() {
+  if (window.parent !== window) window.parent.postMessage({ action: 'closeGallery' }, '*');   // 3DVista
+}
+document.getElementById('btn-close').addEventListener('click', close_);
+document.body.addEventListener('click', e => { if (e.target === document.body) close_(); });   // clique fora
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close_(); });
+document.addEventListener('touchstart', () => {}, { passive: true });
+</script>
+</body>
+</html>

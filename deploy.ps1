@@ -37,6 +37,7 @@ if ($QuickHtml) {
   Write-Host 'Atualizando apenas index.html e inject.js...' -ForegroundColor Green
   Copy-Html 'index.html'
   Copy-Html 'inject.js'
+  Copy-Html 'localizacao.html'
 }
 else {
   Write-Host 'Sync completo para o S3...' -ForegroundColor Green
@@ -51,6 +52,7 @@ else {
   Write-Host 'Aplicando cache-control no HTML/JS...' -ForegroundColor Green
   Copy-Html 'index.html'
   Copy-Html 'inject.js'
+  Copy-Html 'localizacao.html'
 }
 
 Write-Host 'Deploy concluido.' -ForegroundColor Green
