@@ -71,7 +71,7 @@
     if (show === 1) _open('plantas'); else _close();
   };
 
-  // GaleriaLocalizacao(1) → abre o popup do Google Maps
+  // GaleriaLocalizacao(1) → abre o mapa do Google em tela inteira
   // GaleriaLocalizacao(0) → fecha
   w.GaleriaLocalizacao = function (show) {
     if (show !== 1) { _close(); return; }
@@ -84,11 +84,9 @@
       'position:fixed;inset:0;z-index:2147483646;' +
       'animation:_gcIn 0.3s ease both;';
 
-    // fundo transparente: o tour continua visível atrás do popup
     var iframe = d.createElement('iframe');
     iframe.src = LOCALIZACAO_URL + '?v=' + Date.now();
-    iframe.style.cssText = 'width:100%;height:100%;border:none;display:block;background:transparent;';
-    iframe.setAttribute('allowtransparency', 'true');
+    iframe.style.cssText = 'width:100%;height:100%;border:none;display:block;background:#131512;';
     iframe.setAttribute('allow', 'fullscreen');
 
     overlay.appendChild(iframe);
