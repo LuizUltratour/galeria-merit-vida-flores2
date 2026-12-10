@@ -1,5 +1,5 @@
 <#
-  deploy.ps1 — Deploy da galeria Lothus para o AWS S3.
+  deploy.ps1 — Deploy da galeria Vida Flores II para o AWS S3.
 
   Uso:
     ./deploy.ps1            # sync completo + cache-control no HTML/JS
@@ -15,7 +15,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$Bucket = 's3://skylineip/Tour Virtual/rj-engenharia/galeria-lothus'
+$Bucket = 's3://skylineip/Tour Virtual/MERIT/galeria-vida-flores2'
 $NoCache = 'no-cache,no-store,must-revalidate'
 
 # Garante que o script roda a partir da pasta do projeto
@@ -44,15 +44,14 @@ else {
     --exclude ".git/*" --exclude ".claude/*" --exclude "*.py" --exclude "*.ps1" `
     --exclude "README.md" --exclude ".gitattributes" --exclude "*.md" `
     --exclude "*.pdf" --exclude "Thumbs.db" --exclude "*/Thumbs.db" `
+    --exclude "video-gallery.html" --exclude "diferenciais.html" --exclude ".gitignore" `
     --delete
 
   # HTML/JS precisam de cache-control para o 3DVista nunca servir versao cacheada
   Write-Host 'Aplicando cache-control no HTML/JS...' -ForegroundColor Green
   Copy-Html 'index.html'
   Copy-Html 'inject.js'
-  Copy-Html 'video-gallery.html'
-  Copy-Html 'diferenciais.html'
 }
 
 Write-Host 'Deploy concluido.' -ForegroundColor Green
-Write-Host "Base: https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rj-engenharia/galeria-lothus/" -ForegroundColor DarkGray
+Write-Host "Base: https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/MERIT/galeria-vida-flores2/" -ForegroundColor DarkGray

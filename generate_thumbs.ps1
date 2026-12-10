@@ -2,7 +2,7 @@
   generate_thumbs.ps1 — Gerador de thumbnails e versoes "large" (Windows, sem dependencias).
   Usa System.Drawing (GDI+). Espelha assets\ em dois destinos, sempre .jpg:
 
-    assets\thumbs\  -> grade        (max 900px,  JPEG q82)
+    assets\thumbs\  -> grade        (max 1200px, JPEG q84)
     assets\large\   -> lightbox     (max 2560px, JPEG q88)  — evita baixar PNGs de 10-20 MB
 
   Achata sobre fundo branco (seguro para PNG com transparencia).
@@ -20,7 +20,7 @@ Set-Location $PSScriptRoot
 
 $assets = Join-Path $PSScriptRoot 'assets'
 $targets = @(
-  @{ Root = (Join-Path $assets 'thumbs'); Max = 900.0;  Q = 82 },
+  @{ Root = (Join-Path $assets 'thumbs'); Max = 1200.0; Q = 84 },
   @{ Root = (Join-Path $assets 'large');  Max = 2560.0; Q = 88 }
 )
 
@@ -29,7 +29,7 @@ $jpgEnc = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Ob
 $imgs = Get-ChildItem -LiteralPath $assets -Recurse -File |
         Where-Object { $_.Extension -match '(?i)\.(jpe?g|png)$' -and
                        $_.FullName -notmatch '[\\/](thumbs|large|videos)[\\/]' -and
-                       $_.Name -notmatch '^close-' }
+                       $_.Name -notmatch '^(close-|voltar-|proximo-|logo\.|bg\.)' }
 
 $made = 0; $skip = 0
 foreach ($f in $imgs) {
